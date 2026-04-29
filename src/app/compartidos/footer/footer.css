@@ -1,0 +1,64 @@
+/* ================= FOOTER ================= */
+
+footer {
+  background: var(--color2);
+  border-top: 2px solid var(--color4);
+  padding: 25px 0;
+}
+
+/* LINKS DEL FOOTER */
+footer .nav-link {
+  color: #cccccc !important;
+  transition: 0.3s ease;
+  position: relative;
+}
+
+/* HOVER */
+footer .nav-link:hover {
+  color: var(--color5) !important;
+}
+
+/* SUBRAYADO */
+footer .nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background-color: var(--color5);
+  transition: 0.3s;
+}
+
+footer .nav-link:hover::after {
+  width: 100%;
+}
+
+/* BORDE SEPARADOR */
+footer .border-bottom {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* TEXTO FINAL */
+footer p {
+  color: #aaaaaa !important;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+/* ESPACIADO */
+footer .nav-item {
+  margin: 0 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 576px) {
+  footer .nav {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  footer .nav-item {
+    margin: 6px 0;
+  }
+}
