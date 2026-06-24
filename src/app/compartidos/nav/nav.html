@@ -1,7 +1,11 @@
 <nav class="navbar navbar-expand-lg fondoNav">
   <div class="container-fluid">
 
-    <a class="navbar-brand" routerLink="inicio"><img src="assets/Logo.png" alt="Logo.png">La Copiadinha</a>
+    <div class="lugarLogo">
+      <a class="navbar-brand logo nav-link" routerLink="inicio"><img src="assets/logo.png" alt="Logo.png"
+          style="width: 10rem;"></a>
+      <span class="tarjeta-flotante">inicio</span>
+    </div>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
       aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
@@ -11,14 +15,27 @@
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
 
       <div class="navbar-nav">
-        <a class="nav-link" routerLink="/productos">Subir Archivos</a>
-        <a class="nav-link" routerLink="/ofertas">Subidos</a>
-        <a class="nav-link" routerLink="/contacto">Materia</a>
+        <a class="nav-link" routerLink="/productos">Productos</a>
+        <a class="nav-link" routerLink="/ofertas">Ofertas</a>
+        <a class="nav-link" routerLink="/contacto">Contacto</a>
       </div>
 
-      <div class="finalPagina"> 
-        <a class="nav-link" routerLink="/inicio-sesion">Nombre de Usuario <img src="assets/sesion.png" alt=""
-            style="width: 4rem;"></a>
+      <div class="finalPagina">
+        <a class="nav-link" routerLink="/carrito">
+          @if (producto.length < 1) { <img src="assets/carrito.webp" alt="carrito.png" style="width: 4.5rem;">
+            } @else {
+            <img src="assets/carritolleno.webp" alt="carrito.png" style="width: 4.5rem;">
+            }
+            <span class="tarjeta-flotante">🛒 Ver carrito</span>
+        </a>
+        <a class="nav-link" routerLink="/favoritos">
+          <img src="assets/estrella.png" alt="" style="width: 4.5rem;">
+          <span class="tarjeta-flotante">⭐ Favoritos</span>
+        </a>
+        <a class="nav-link" routerLink="/inicio-sesion">
+          <img src="assets/caballero.png" alt="sesion.png" style="width: 4.5rem;">
+          <span class="tarjeta-flotante">👤 Iniciar sesión</span>
+        </a>
       </div>
 
     </div>

@@ -1,0 +1,450 @@
+/* ==========================================
+   CONTENEDOR PRINCIPAL - Full Viewport
+   ========================================== */
+.body {
+    background: url(/assets/fondoProduct.gif) center/cover no-repeat fixed;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+   
+.acomodo {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: flex-start;
+    min-height: 100vh;
+    background-color: #3d2b1f;
+    background-attachment: fixed;
+}
+
+/* ==========================================
+   COLUMNA IZQUIERDA: FILTROS
+   ========================================== */
+
+.pestanaMod {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 4px solid #5c4033;
+    border-radius: 8px;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    background: #d4c4a8;
+    box-shadow: 
+        inset 0 0 30px rgba(92, 64, 51, 0.3),
+        4px 4px 0px #3d2b1f;
+    position: relative;
+}
+
+/* Borde decorativo estilo medieval */
+.pestanaMod::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    border: 1px solid #8b6914;
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+/* Group de cada filtro (details) */
+.elementos-group {
+    border-bottom: 2px solid #8b6914;
+    padding-bottom: 10px;
+}
+
+.elementos-group:last-child {
+    border-bottom: none;
+}
+
+/* Título clicable (summary) */
+.elementos-titulo {
+    font-family: 'Cinzel', 'Georgia', serif;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #2c1810;
+    padding: 10px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Ocultar triángulo por defecto */
+.elementos-titulo::-webkit-details-marker {
+    display: none;
+}
+
+/* Signo + o - con estilo medieval */
+.elementos-titulo::after {
+    content: "✦";
+    font-size: 1.2rem;
+    color: #8b6914;
+    transition: transform 0.3s ease;
+}
+
+/* Cuando está cerrado */
+.elementos-group:not([open]) .elementos-titulo::after {
+    content: "✦";
+    transform: rotate(0deg);
+}
+
+/* Animación suave */
+.elementos-group[open] .elementos-titulo::after {
+    transform: rotate(180deg);
+}
+
+/* Sección de botones */
+.elementos {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding-top: 5px;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.elementos button {
+    font-family: 'Cinzel', 'Georgia', serif;
+    background: linear-gradient(180deg, #6b4423 0%, #4a2c15 100%);
+    border: 2px solid #2c1810;
+    color: #d4c4a8;
+    font-weight: bold;
+    text-align: left;
+    padding: 10px 15px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.elementos button:hover {
+    background: linear-gradient(180deg, #8b5a2b 0%, #6b4423 100%);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(139, 105, 20, 0.5);
+}
+
+.elementos input {
+    font-family: 'Georgia', serif;
+    padding: 10px 15px;
+    border: 2px solid #5c4033;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+    background: #f5f0e6;
+    color: #2c1810;
+}
+
+.elementos input:focus {
+    outline: none;
+    border-color: #8b6914;
+    box-shadow: 0 0 0 3px rgba(139, 105, 20, 0.3);
+}
+
+/* ==========================================
+   COLUMNA DERECHA: PRODUCTOS
+   ========================================== */
+
+.productos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+/* ==========================================
+   TARJETA DE PRODUCTO - SIN EMOJIS
+   ========================================== */
+
+.card {
+    width: 100% !important;
+    max-width: 280px;
+    height: 420px !important;
+    border-radius: 8px;
+    box-shadow: 
+        0 8px 25px rgba(44, 24, 16, 0.4),
+        inset 0 0 0 2px #5c4033;
+    border: 3px solid #5c4033;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    background: 
+        linear-gradient(180deg, #d4c4a8 0%, #c4b498 100%);
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* SIN emojis de espadas - solo borde decorativo sutil */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #8b6914, #d4af37, #8b6914);
+    z-index: 10;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 
+        0 15px 35px rgba(44, 24, 16, 0.6),
+        inset 0 0 0 3px #8b6914;
+    border-color: #8b6914;
+}
+
+.card img {
+    width: 100% !important;
+    height: 200px !important;
+    object-fit: contain !important;
+    object-position: center;
+    background: transparent;
+    border-bottom: 3px solid #5c4033;
+}
+
+.card-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background: linear-gradient(180deg, #d4c4a8 0%, #c9b898 100%);
+}
+
+.card-title {
+    font-family: 'Cinzel', 'Georgia', serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2c1810;
+    margin-bottom: 0.5rem;
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #8b6914;
+    padding-bottom: 8px;
+}
+
+.card-text {
+    font-family: 'Cinzel', 'Georgia', serif;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #8b0000;
+    margin-bottom: 1rem;
+    min-height: 1.5rem;
+    text-align: center;
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.2);
+}
+
+/* Botón estilo medieval - SIN background en imagen */
+.btn {
+    margin-top: auto;
+    font-family: 'Cinzel', 'Georgia', serif;
+    background: linear-gradient(180deg, #8b0000 0%, #5c0000 100%);
+    border: 2px solid #2c1810;
+    border-radius: 4px;
+    padding: 0.8rem 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: #d4c4a8;
+    width: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+    font-size: 0.85rem;
+    position: relative;
+}
+
+.btn:hover {
+    background: linear-gradient(180deg, #a50000 0%, #8b0000 100%);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 8px 20px rgba(139, 0, 0, 0.4),
+        inset 0 0 10px rgba(255, 215, 0, 0.2);
+    color: #fff;
+}
+
+/* Imagen del carrito - MÁS GRANDE y SIN background */
+.btn img {
+    width: 28px !important;  /* ↑ Increased from 20px to 28px */
+    height: 28px !important; /* ↑ Increased from 20px to 28px */
+    object-fit: contain;
+    background: transparent !important; /* Sin fondo */
+}
+
+/* ==========================================
+   RESPONSIVE - TABLETS
+   ========================================== */
+
+@media (max-width: 900px) {
+    .acomodo {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1rem;
+    }
+
+    .pestanaMod {
+        max-width: 100%;
+    }
+
+    .productos-grid {
+        justify-content: center;
+    }
+
+    .card {
+        max-width: 250px;
+        height: 400px !important;
+    }
+
+    .card img {
+        height: 180px !important;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE - MÓVILES
+   ========================================== */
+
+@media (max-width: 480px) {
+    .acomodo {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .pestanaMod {
+        padding: 15px;
+    }
+
+    .elementos button {
+        padding: 12px 15px;
+    }
+
+    .card {
+        width: 90vw;
+        max-width: 300px;
+        height: 380px !important;
+    }
+
+    .card img {
+        height: 160px !important;
+    }
+
+    .card-title {
+        font-size: 1.1rem;
+    }
+
+    .card-text {
+        font-size: 1.2rem;
+    }
+
+    .btn {
+        padding: 0.7rem 1rem;
+    }
+    
+    .btn img {
+        width: 24px !important;
+        height: 24px !important;
+    }
+}
+
+.filtros-activos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.badge-filtro {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    background: #d4c4a8;
+    border: 2px solid #8b6914;
+    color: #2c1810;
+
+    padding: 8px 14px;
+    border-radius: 20px;
+
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+}
+
+.badge-filtro button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.btn-fav {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 20;
+
+    background: rgba(139, 0, 0);
+    border: 2px solid #8b6914;
+    border-radius: 50%;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-fav:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(139, 105, 20, 0.6);
+}
+
+.btn-fav img {
+    width: 24px !important;
+    height: 24px !important;
+    border: none !important;
+    object-fit: contain;
+}

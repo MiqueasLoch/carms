@@ -1,1 +1,41 @@
-<p>carrito works!</p>
+<main>
+  @if (carrito.length < 1) {
+    <p>⚔️ El carro de mercancías está vacío ⚔️</p>
+  }@else {
+  <div class="tablilla">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Producto</th>
+          <th scope="col">Precio</th>
+          <th scope="col">Cantidad</th>
+          <th scope="col">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for(x of carrito; track x.id) {
+        <tr>
+          <th><img src="{{x.imagen}}" alt="">{{x.nombre}}</th>
+          <th>${{x.precio}}</th>
+          <th>
+            @if(x.cantidad > 1){
+            <button (click)="edit('-',x)">-</button>
+            } @else {
+
+            }
+            {{x.cantidad}} <button (click)="edit('+', x)" class="edit">+</button>
+          </th>
+          <th>${{x.precio * x.cantidad}}</th>
+          <th><button (click)="delete(x)">eliminar</button></th>
+        </tr>
+        }
+      </tbody>
+    </table>
+    <button (click)="vaciar()">vaciar carrito</button>
+  </div>
+  }
+  <div class="precioTotal">
+    <h1>Total: {{total}}</h1>
+    <a>continuar</a>
+  </div>
+</main>

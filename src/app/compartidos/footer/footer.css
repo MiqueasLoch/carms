@@ -1,9 +1,16 @@
 /* ================= FOOTER ================= */
 
 footer {
-  background: var(--color2);
+  /* 🔥 fondo sólido medieval (nunca se “opaca”) */
+  background: linear-gradient(145deg, #2b1f1f, #1a1412);
+
   border-top: 2px solid var(--color4);
   padding: 25px 0;
+
+  /* 🔥 asegura que nada lo transparente */
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
 }
 
 /* LINKS DEL FOOTER */

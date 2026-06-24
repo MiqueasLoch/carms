@@ -1,0 +1,24 @@
+/* ==========================================
+   CONTENEDOR PRINCIPAL - Full Viewport
+   ========================================== */
+.body {
+    background: url(/assets/fondoProduct.gif) center/cover no-repeat fixed;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+   
+.acomodo {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: flex-start;
+    min-height: 100vh;
+    background-color: #3d2b1f;
+    background-attachment: fixed;
+}
+
+

@@ -18,7 +18,7 @@ export const routes: Routes = [
     { path: 'carrito', component: Carrito},
     { path: 'favoritos', component: Favoritos},
     { path: 'inicio-sesion', component: Microsesion},
-    { path: 'regitro', component: Registro},
+    { path: 'registro', component: Registro},
     { path: '**', redirectTo: 'inicio' },
 
 ];

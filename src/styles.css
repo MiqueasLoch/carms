@@ -1,19 +1,12 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 
 :root {
-  --color1: #000000;
-  --color2: #032057;
-  --color3: #5974FA;
+  --color1: #4c3e40;
+  --color2: #6a5a4d;
+  --color3: #8b7b5b;
+  --color4: #d9c57d;
+  --color5: #fcf0bb;
+  --color6: #d8cdc0;
+  --color7: #f1f0eb;
 }
 
-.fondoNav{
-    background-color: var(--color2);
-}
-
-.fondoFooter{
-    background-color: var(--color2);
-}
-
-.fondo {
-    background-color: var(--color3);
-}

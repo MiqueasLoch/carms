@@ -1,0 +1,280 @@
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+   ========================================== */
+
+.body {
+    background: url(/assets/fondoProduct.gif) center/cover no-repeat fixed;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+.acomodo {
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: 100vh;
+    background-color: #3d2b1f;
+
+}
+
+/* ==========================================
+   CONTENEDOR FAVORITOS
+   ========================================== */
+
+.favorite {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* ==========================================
+   TARJETA FAVORITO
+   ========================================== */
+
+.favorite-card {
+    width: 100%;
+
+    min-height: 420px;
+
+    display: grid;
+    grid-template-columns: 450px 1fr 90px;
+
+    align-items: center;
+
+    gap: 2rem;
+
+    padding: 2rem;
+
+    background:
+        linear-gradient(135deg,
+            #d4c4a8 0%,
+            #c9b898 50%,
+            #d4c4a8 100%);
+
+    border: 4px solid #5c4033;
+    border-radius: 15px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 15px 35px rgba(44, 24, 16, .45),
+        inset 0 0 0 2px #8b6914;
+
+    transition: all .35s ease;
+}
+
+/* Franja dorada superior */
+
+.favorite-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 8px;
+
+    background:
+        linear-gradient(90deg,
+            #8b6914,
+            #d4af37,
+            #fff2a8,
+            #d4af37,
+            #8b6914);
+}
+
+/* Espadas decorativas */
+
+.favorite-card::after {
+    content: "⚔";
+
+    position: absolute;
+
+    top: 15px;
+    right: 25px;
+
+    font-size: 3rem;
+
+    opacity: .12;
+
+    pointer-events: none;
+}
+
+/* Hover */
+
+.favorite-card:hover {
+    transform:
+        translateY(-10px) scale(1.01);
+
+    border-color: #d4af37;
+
+    box-shadow:
+        0 25px 50px rgba(44, 24, 16, .65),
+        inset 0 0 0 3px #d4af37;
+}
+
+/* ==========================================
+   IMAGEN
+   ========================================== */
+
+.favorite-card img {
+    width: 100%;
+    height: 350px;
+
+    object-fit: contain;
+
+    padding: 20px;
+
+    border-right: 4px solid #8b6914;
+
+    background:
+        radial-gradient(circle,
+            rgba(212, 175, 55, .15),
+            transparent 70%);
+}
+
+/* ==========================================
+   INFORMACIÓN
+   ========================================== */
+
+.info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.info h1 {
+    font-family: 'Cinzel', serif;
+
+    color: #2c1810;
+
+    font-size: 3rem;
+
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+    border-bottom: 4px solid #8b6914;
+
+    padding-bottom: 15px;
+
+    margin-bottom: 25px;
+}
+
+.info p {
+    font-size: 1.35rem;
+
+    line-height: 2;
+
+    color: #3d2b1f;
+
+    margin: 0 0 12px 0;
+}
+
+.info strong {
+    color: #5c0000;
+}
+
+/* ==========================================
+   BOTÓN ELIMINAR
+   ========================================== */
+
+.btn-delete {
+    width: 70px;
+    height: 70px;
+
+    border: 3px solid #8b6914;
+    border-radius: 50%;
+
+    background:
+        linear-gradient(180deg,
+            #8b0000,
+            #5c0000);
+
+    color: white;
+
+    font-size: 2rem;
+
+    cursor: pointer;
+
+    transition: all .3s ease;
+
+    justify-self: center;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.btn-delete::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(255, 215, 0, .4),
+            transparent 70%);
+
+    opacity: 0;
+
+    transform: scale(.5);
+
+    transition: .3s ease;
+}
+
+.btn-delete:hover {
+    transform:
+        rotate(180deg) scale(1.15);
+
+    border-color: #d4af37;
+
+    box-shadow:
+        0 0 20px rgba(212, 175, 55, .8),
+        0 0 35px rgba(212, 175, 55, .4);
+}
+
+.btn-delete:hover::before {
+    opacity: 1;
+    transform: scale(1.8);
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1100px) {
+
+    .favorite-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .favorite-card img {
+        border-right: none;
+        border-bottom: 4px solid #8b6914;
+        height: 280px;
+    }
+
+    .info h1 {
+        font-size: 2rem;
+    }
+
+    .info p {
+        font-size: 1.1rem;
+    }
+
+    .btn-delete {
+        margin-top: 20px;
+    }
+}

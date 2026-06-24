@@ -1,1 +1,47 @@
-<p>favoritos works!</p>
+<main class="body">
+    <main class="acomodo">
+
+        <div class="favorite">
+
+            @for (x of favorito; track x.id) {
+
+            <div class="favorite-card">
+
+                <img [src]="x.imagen" [alt]="x.nombre">
+
+                <div class="info">
+
+                    <h1>{{x.nombre}}</h1>
+
+                    <p>
+                        <strong>Tipo:</strong>
+                        {{x.tipo}}
+                    </p>
+
+                    <p>
+                        <strong>Material:</strong>
+                        {{x.material}}
+                    </p>
+
+                    <p>
+                        <strong>Época:</strong>
+                        {{mostrarAnio(x.diseno)}}
+                    </p>
+
+                </div>
+
+                <button (click)="delete(x)" class="btn-delete" title="Eliminar de favoritos">
+                    ⚔
+                </button>
+
+                <button (click)="addCarrito(x)" class="btn-delete" title="Agregar al Carrito">
+                    <img src="assest/carritolleno.webp" alt="">
+                </button>
+            </div>
+
+            }
+
+        </div>
+
+    </main>
+</main>

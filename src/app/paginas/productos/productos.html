@@ -1,1 +1,82 @@
-<p>productos works!</p>
+<main class="body">
+    <main class="acomodo">
+
+        <!-- FILTROS -->
+        <div class="pestanaMod">
+
+            <div class="filtros-activos">
+                @for(filtro of filtrosActivos; track filtro.valor; let i = $index) {
+                <span class="badge-filtro">
+                    {{mostrarNombreFiltro(filtro.tipo, filtro.valor)}}
+                    <button (click)="eliminarFiltro(i)">
+                        ✕
+                    </button>
+                </span>
+                }
+            </div>
+
+            <details class="elementos-group" open>
+                <summary class="elementos-titulo">Categoria</summary>
+                <section class="elementos">
+                    <button (click)="filtro('cat','dagas')">Dagas</button>
+                    <button (click)="filtro('cat','escudo')">Escudos</button>
+                    <button (click)="filtro('cat','espada')">Espadas</button>
+                    <button (click)="filtro('cat','hacha')">Hachas</button>
+                    <button (click)="filtro('cat','lanza')">Lanzas</button>
+                    <button (click)="filtro('cat','maza')">Mazas</button>
+                </section>
+            </details>
+
+            <details class="elementos-group">
+                <summary class="elementos-titulo">Material</summary>
+                <section class="elementos">
+                    <button (click)="filtro('material','madera')">Madera</button>
+                    <button (click)="filtro('material','metal')">Metal</button>
+                    <button (click)="filtro('material','plastico')">Plástico</button>
+                </section>
+            </details>
+
+            <details class="elementos-group">
+                <summary class="elementos-titulo">Diseño</summary>
+                <section class="elementos">
+                    <button (click)="filtro('diseno','antes1500')">Antes de 1500</button>
+                    <button (click)="filtro('diseno','entre1500')">1500 - 1800</button>
+                    <button (click)="filtro('diseno','despues1800')">Después de 1800</button>
+                </section>
+            </details>
+
+            <details class="elementos-group">
+                <summary class="elementos-titulo">Precio</summary>
+                <section class="elementos">
+                    <input type="number" #min placeholder="Precio mínimo...">
+                    <input type="number" #max placeholder="Precio máximo...">
+                    <button (click)="filtroPrecio(min.value, max.value)">Buscar</button>
+                </section>
+            </details>
+
+        </div>
+
+        <!-- PRODUCTOS -->
+        <div class="productos-grid">
+            @for(x of mostrarProductos; track x.id) {
+            @if(x.disponibilidad) {
+            <div class="card">
+                <button class="btn-fav" (click)="toggleFav(x)">
+                    @if(isFavorito(x)) {
+                    <img src="assets/estrella.png" alt="Favorito">
+                    } @else {
+                    <img src="assets/estrellagolda.png" alt="No favorito">
+                    }
+                </button>
+                <img [src]="x.imagen" [alt]="x.nombre">
+                <div class="card-body">
+                    <h5 class="card-title">{{x.nombre}}</h5>
+                    <p class="card-text">${{x.precio}}</p>
+                    <button class="btn btn-primary" (click)="addProducto(x)">Agregar <img src="assets/carritolleno.webp" alt="Carrito"></button>
+                </div>
+            </div>
+            }
+            }
+        </div>
+    </main>
+</main>

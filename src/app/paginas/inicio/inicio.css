@@ -1,2 +1,309 @@
+/* HERO SECTION */
+.hero-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
 
+.hero-image {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 0;
+    width: auto;
+    height: 100vh;
+    object-fit: contain;
+    object-position: right center;
+    z-index: 1;
+}
 
+.hero-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg,
+        rgba(255, 255, 255, 1) 30%,
+        rgba(255, 255, 255, 0.95) 33%,
+        rgba(255, 255, 255, 0.8) 40%,
+        rgba(255, 255, 255, 0.5) 60%,
+        rgba(255, 255, 255, 0.2) 80%,
+        transparent 100%);
+    z-index: 2;
+}
+
+.content-left {
+    position: absolute;
+    left: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    max-width: 400px;
+    text-align: center;
+    padding: 2rem;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.content-left h1 {
+    font-size: 3rem;
+    color: #333;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.content-left p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+/* COLECCIONES - 4 TARJETAS */
+.colection-container {
+    padding: 4rem 2rem;
+    background: linear-gradient(to bottom, var(--color3), var(--color4));
+    border-top: 7px solid var(--color2);
+}
+
+.colection-container h1 {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+    color: #333;
+}
+
+.colecciones {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.product-card {
+    width: 300px;
+    height: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    background: white;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+/* MÁS ARMAS - ICONO EN CÍRCULO */
+.more-weapons-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+}
+
+.more-weapons-icon {
+    width: 120px !important;
+    height: 120px !important;
+    border-radius: 50%;
+    object-fit: contain;
+    border: 6px solid #f8f9fa;
+    box-shadow: 
+        0 8px 25px rgba(0,0,0,0.15),
+        inset 0 2px 4px rgba(255,255,255,0.8);
+    transition: all 0.3s ease;
+}
+
+.more-weapons-card:hover .more-weapons-icon {
+    transform: scale(1.08);
+    border-color: #e9ecef;
+    box-shadow: 
+        0 15px 35px rgba(0,0,0,0.25),
+        inset 0 2px 6px rgba(255,255,255,1);
+}
+
+.product-caption {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1400px) {
+    .colecciones {
+        justify-content: space-evenly;
+    }
+}
+
+@media (max-width: 768px) {
+    .content-left {
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-width: 90%;
+        padding: 1.5rem;
+    }
+    
+    .content-left h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-container::before {
+        background: linear-gradient(180deg,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 255, 255, 0.8) 100%);
+    }
+
+    .product-card,
+    .more-weapons-card {
+        width: 280px;
+        height: 280px;
+    }
+    
+    .more-weapons-icon {
+        width: 110px !important;
+        height: 110px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .colecciones {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    
+    .colection-container {
+        padding: 2rem 1rem;
+    }
+}
+
+/* INFO Y JUEGO */
+.info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    width: 100%;
+    min-height: 60vh;
+    padding: 25px 40px 180px 60px;
+    box-sizing: border-box;
+    background: none;
+    margin: 0 auto;
+    position: relative;
+    margin-top: 5vh;
+    border-top: 7px solid var(--color2);
+}
+
+.info h2:first-of-type {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 0 10px 0;
+    color: #2c1810;
+    text-align: left; /* Más a la izquierda */
+    width: 500px; /* Mismo ancho que el párrafo */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.info h2:nth-of-type(2) {
+    font-size: 24px;
+    margin: 15px 0 20px 0;
+    text-align: left;
+}
+
+.info p {
+    font-size: 22px;
+    line-height: 1.6;
+    margin: 0 0 30px 0;
+    max-width: 500px;
+    color: #4a2c0b;
+    text-align: left;
+    font-weight: 500;
+    padding-left: 20px;
+}
+
+/* Juego en ESQUINA INFERIOR DERECHA */
+.game-container {
+    position: absolute !important;
+    bottom: 20px !important;
+    right: 20px !important;
+    width: 380px !important;
+    height: 285px !important;
+    z-index: 10;
+}
+
+.game-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+
+.game-container iframe:hover {
+    transform: scale(1.03);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .info {
+        width: 70%;
+        padding: 30px 20px 230px 20px;
+        min-height: 100vh;
+    }
+    
+    .info h2 { font-size: 24px; margin-bottom: 12px; }
+    .info p { font-size: 20px; margin-bottom: 25px; }
+    
+    .game-container {
+        bottom: 18px !important;
+        right: 18px !important;
+        width: 340px !important;
+        height: 255px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .info {
+        width: 95%;
+        padding: 25px 15px 200px 15px;
+        min-height: 100vh;
+        justify-content: center; /* Centro vertical en móvil */
+    }
+    
+    .info h2 { font-size: 22px; margin-bottom: 10px; }
+    .info p { font-size: 18px; margin-bottom: 20px; padding-left: 15px; }
+    
+    .game-container {
+        bottom: 15px !important;
+        right: 15px !important;
+        width: 300px !important;
+        height: 225px !important;
+    }
+}

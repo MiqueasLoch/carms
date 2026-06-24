@@ -1,9 +1,50 @@
-<main class="fondo">
-    <div>
-        <button type="button">Completar Tarea</button>
-        <button type="button">Compartir Tarea</button>
-        <div></div>
-        <button></button>
-        <p></p>
+<main>
+    <div class="hero-container">
+        <img src="assets/fondoInicio1.jpg" alt="Fondo Inicio" class="hero-image">
+        <div class="content-left">
+            <h1>Bienvenidos</h1>
+            <p>a la mejor pagina medieval de toda la edad media</p>
+        </div>
+    </div>
+    <div class="colection-container">
+        <h1>Colecciones</h1>
+        <section class="colecciones">
+            <!-- ESPADAS -->
+            <a class="product-card" routerLink="/productos">
+                <img src="assets/productos/espadas/espada1.png" class="product-image" alt="Espadas">
+                <div class="product-caption">Espadas</div>
+            </a>
+
+            <!-- ESCUDOS -->
+            <a class="product-card" routerLink="/productos">
+                <img src="assets/productos/escudo/escudo.png" class="product-image" alt="Escudos">
+                <div class="product-caption">Escudos</div>
+            </a>
+
+            <!-- LANCAS -->
+            <a class="product-card" routerLink="/productos">
+                <img src="assets/productos/lanza/lanza.png" class="product-image" alt="Lanzas">
+                <div class="product-caption">Lanzas</div>
+            </a>
+
+            <!-- MÁS ARMAS - ICONO EN CÍRCULO -->
+            <a class="product-card more-weapons-card" routerLink="/productos">
+                <img src="assets/mas.png" class="more-weapons-icon" alt="Más Armas">
+                <div class="product-caption">Más Armas</div>
+            </a>
+        </section>
+        <div class="info">
+            <h2>Información</h2>
+            <p>La mejor página con ambientación medieval dedicada a la compra y venta de utilería armística antigua.
+                Descubrí una amplia colección de espadas, escudos, armaduras y accesorios inspirados en distintas épocas
+                históricas, elaborados con gran nivel de detalle y calidad. Un espacio pensado para amantes de la
+                fantasía, la recreación histórica y el coleccionismo medieval.</p>
+
+            <div class="game-container">
+                <h2>Esquina Divertida</h2>
+                <iframe src='https://www.minijuegos.com/embed/strikeforce-kitty-2' frameborder='0'
+                    allowfullscreen></iframe>
+            </div>
+        </div>
     </div>
 </main>
